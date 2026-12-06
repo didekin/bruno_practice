@@ -14,9 +14,6 @@ wheels/
 
 # secrets in an .env file.
 .env
-# Local SQLlite db.
-osplus_local.db
-
 # exercises
 src/workout_book_exercises/
 src/quickbook_exercises

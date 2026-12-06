@@ -1,31 +1,30 @@
 # Local database
 
-The project uses a local SQLite database named `osplus_local.db`. Python
-includes the `sqlite3` module, so no separate SQLite server or Python package
-is required.
+The project uses a local PostgreSQL database named `osplus_simulation`.
+PostgreSQL must be running, and the database must already exist.
 
-## Create the database
+## Connection settings
+
+The database connection is configured with `OSPLUS_DATABASE_URL`. See
+[Environment configuration](env_file.md) for the setting and how to load it.
+
+## Initialize the database
 
 From the project root, run:
 
 ```bash
-uv run python src/userstory_tools/create_db.py
+uv run --env-file .env python src/userstory_tools/create_db.py
 ```
 
-The script reads the SQL definition in `sql/customer.sql` and creates the
-database and its tables if they do not already exist.
-
-Run the script from the project root: its paths are relative to the current
-working directory.
-
-Running the script again does not modify an existing table or delete its rows.
+The script currently creates the customer table using
+`sql/customer.sql`. It leaves an existing table and its data unchanged;
+it does not update an existing table’s structure.
 
 ## Database access
 
-The functions in `src/userstory_tools` provide access to the
-customer data. The MCP server uses these functions to respond to requests
-from Codex.
+The functions in `src/userstory_tools/customer_db.py` provide access to
+customer data. The customer API and MCP server use these functions to
+access the database.
 
-The shared database path is defined in `src/settings.py`.
-
-For information about running the project's tests, see [Testing](testing.md).
+For test instructions, see [Testing](testing.md). For the MCP server setup,
+see [MCP server](mcp-server.md).

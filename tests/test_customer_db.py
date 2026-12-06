@@ -1,65 +1,49 @@
+from collections.abc import Iterator
+
+import pytest
+
 from userstory_tools import customer_db
 
 TEST_CUSTOMER = ("Ada", "Lovelace", "ada@example.com")
 
 
-def test_insert_customer() -> None:
+@pytest.fixture
+def customer_id() -> Iterator[int]:
     customer_id = customer_db.insert_customer(*TEST_CUSTOMER)
 
     try:
-        customers = customer_db.list_customers()
-
-        assert any(customer[0] == customer_id for customer in customers)
-
+        yield customer_id
     finally:
         customer_db.delete_customer(customer_id)
 
 
-def test_list_customers() -> None:
-    customer_id = customer_db.insert_customer(*TEST_CUSTOMER)
+def test_insert_and_list_customer(customer_id: int) -> None:
+    customers = customer_db.list_customers()
 
-    try:
-        customers = customer_db.list_customers()
-
-        assert any(customer[0] == customer_id for customer in customers)
-
-    finally:
-        customer_db.delete_customer(customer_id)
+    assert (customer_id, *TEST_CUSTOMER) in customers
 
 
-def test_update_customer() -> None:
-    customer_id = customer_db.insert_customer(*TEST_CUSTOMER)
+def test_update_customer(customer_id: int) -> None:
+    updated = customer_db.update_customer(
+        customer_id,
+        name="Grace",
+        surname="Hopper",
+        email="grace@example.com",
+    )
 
-    try:
-        updated = customer_db.update_customer(
-            customer_id, "Grace", "Hopper", "grace@example.com"
-        )
-
-        customers = customer_db.list_customers()
-
-        assert updated
-        assert (
-            customer_id,
-            "Grace",
-            "Hopper",
-            "grace@example.com",
-        ) in customers
-
-    finally:
-        customer_db.delete_customer(customer_id)
+    assert updated is True
+    assert (
+        customer_id,
+        "Grace",
+        "Hopper",
+        "grace@example.com",
+    ) in customer_db.list_customers()
 
 
-def test_delete_customer() -> None:
-    customer_id = customer_db.insert_customer(*TEST_CUSTOMER)
-    deleted = False
+def test_delete_customer(customer_id: int) -> None:
+    deleted = customer_db.delete_customer(customer_id)
 
-    try:
-        deleted = customer_db.delete_customer(customer_id)
-        customers = customer_db.list_customers()
-
-        assert deleted
-        assert not any(customer[0] == customer_id for customer in customers)
-
-    finally:
-        if not deleted:
-            customer_db.delete_customer(customer_id)
+    assert deleted is True
+    assert not any(
+        customer[0] == customer_id for customer in customer_db.list_customers()
+    )

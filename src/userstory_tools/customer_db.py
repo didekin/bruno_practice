@@ -1,33 +1,24 @@
-import sqlite3
-from contextlib import closing
+import psycopg
 
-from settings import DATABASE_PATH
+from settings import DATABASE_URL
 
 
 def insert_customer(name: str, surname: str, email: str) -> int:
-    """
-    Insert a customer into the local database.
-    A SQLite connection can be used with 'with', but its behavior may be surprising: it manages the
-    transaction—committing successful changes or rolling them back after an error. It does not close the connection
-    when the block ends. closing(...) closes the connection afterwards.
-    """
-    database_uri = f"{DATABASE_PATH.as_uri()}?mode=rw"
-
-    with (
-        closing(sqlite3.connect(database_uri, uri=True)) as connection,
-        connection,
-    ):
-        cursor = connection.execute(
+    """Insert a customer and return the generated customer ID."""
+    with psycopg.connect(DATABASE_URL) as connection:
+        result = connection.execute(
             """
-            INSERT INTO CUSTOMER (name, surname, email)
-            VALUES (?, ?, ?)
+            INSERT INTO customer (name, surname, email)
+            VALUES (%s, %s, %s)
+            RETURNING customer_id
             """,
             (name, surname, email),
-        )
-        customer_id = cursor.lastrowid
+        ).fetchone()
 
-    assert customer_id is not None
-    return customer_id
+        if result is None:
+            raise RuntimeError("The insert did not return a customer ID")
+
+        return result[0]
 
 
 def update_customer(
@@ -40,71 +31,48 @@ def update_customer(
     if name is None and surname is None and email is None:
         raise ValueError("At least one field must be supplied")
 
-    database_uri = f"{DATABASE_PATH.as_uri()}?mode=rw"
-    with (
-        closing(sqlite3.connect(database_uri, uri=True)) as connection,
-        connection,
-    ):
+    with psycopg.connect(DATABASE_URL) as connection:
         cursor = connection.execute(
             """
-            UPDATE CUSTOMER
-            SET name    = COALESCE(?, name),
-                surname = COALESCE(?, surname),
-                email   = COALESCE(?, email)
-            WHERE customer_id = ?
+            UPDATE customer
+            SET name    = COALESCE(%s, name),
+                surname = COALESCE(%s, surname),
+                email   = COALESCE(%s, email)
+            WHERE customer_id = %s
             """,
             (name, surname, email, customer_id),
         )
-    return cursor.rowcount > 0
+        return cursor.rowcount > 0
 
 
 def delete_customer(customer_id: int) -> bool:
     """Delete a customer. Return True if the customer existed."""
-    database_uri = f"{DATABASE_PATH.as_uri()}?mode=rw"
-
-    with (
-        closing(sqlite3.connect(database_uri, uri=True)) as connection,
-        connection,
-    ):
+    with psycopg.connect(DATABASE_URL) as connection:
         cursor = connection.execute(
-            "DELETE FROM CUSTOMER WHERE customer_id = ?",
+            "DELETE FROM customer WHERE customer_id = %s",
             (customer_id,),
         )
-
-    return cursor.rowcount > 0
+        return cursor.rowcount > 0
 
 
 def list_customers() -> list[tuple[int, str, str, str]]:
     """Return all customers, ordered by customer ID."""
-    database_uri = f"{DATABASE_PATH.as_uri()}?mode=ro"
-
-    with closing(sqlite3.connect(database_uri, uri=True)) as connection:
-        customers = connection.execute(
+    with psycopg.connect(DATABASE_URL) as connection:
+        return connection.execute(
             """
             SELECT customer_id, name, surname, email
-            FROM CUSTOMER
+            FROM customer
             ORDER BY customer_id
             """
         ).fetchall()
 
-    return customers
-
 
 def delete_all_customers() -> int:
+    """Delete every customer and return the number of deleted rows.
+
+    This permanently deletes all customer data from the configured database.
+    Use it only when the database contains disposable test data.
     """
-    Delete every customer and return the number of deleted rows.
-
-    WARNING: This permanently deletes ALL customer data from the configured
-    database. There is no environment check and no built-in undo.
-
-    Use this function only when the database contains disposable test data.
-    """
-    database_uri = f"{DATABASE_PATH.as_uri()}?mode=rw"
-
-    with (
-        closing(sqlite3.connect(database_uri, uri=True)) as connection,
-        connection,
-    ):
-        cursor = connection.execute("DELETE FROM CUSTOMER")
-
-    return cursor.rowcount
+    with psycopg.connect(DATABASE_URL) as connection:
+        cursor = connection.execute("DELETE FROM customer")
+        return cursor.rowcount

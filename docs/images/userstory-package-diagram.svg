@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1050" viewBox="0 0 1500 1050">
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #243650; }
+      .title { font-size: 32px; font-weight: bold; }
+      .heading { font-size: 24px; font-weight: bold; }
+      .label { font-size: 20px; fill: #435873; }
+      .stereo { font-size: 17px; fill: #536984; }
+      .box { stroke: #8295b0; stroke-width: 2; }
+      .link { fill: none; stroke: #566a82; stroke-width: 2.5; stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+  <rect width="1500" height="1050" fill="white"/>
+  <text x="50" y="58" class="title">Customer prototype: package dependencies</text>
+  <rect x="50" y="105" width="410" height="290" rx="12" fill="#f7f9fb" class="box"/>
+  <text x="75" y="150" class="stereo">«package»</text>
+  <text x="75" y="179" class="heading">mcp_integration</text>
+  <rect x="100" y="210" width="310" height="105" rx="8" fill="#ebf2fc" class="box"/>
+  <text x="120" y="240" class="stereo">«module»</text>
+  <text x="120" y="289" class="heading">userstory_server.py</text>
+  <rect x="900" y="105" width="550" height="690" rx="12" fill="#f7f9fb" class="box"/>
+  <text x="925" y="150" class="stereo">«package»</text>
+  <text x="925" y="179" class="heading">userstory_tools</text>
+  <rect x="990" y="215" width="350" height="96" rx="8" fill="#eaf6ef" class="box"/>
+  <text x="1010" y="244" class="stereo">«module»</text>
+  <text x="1010" y="285" class="heading">customer_api.py</text>
+  <rect x="990" y="420" width="350" height="96" rx="8" fill="#eaf6ef" class="box"/>
+  <text x="1010" y="449" class="stereo">«module»</text>
+  <text x="1010" y="490" class="heading">customer_db.py</text>
+  <rect x="990" y="620" width="350" height="96" rx="8" fill="#eaf6ef" class="box"/>
+  <text x="1010" y="649" class="stereo">«module»</text>
+  <text x="1010" y="690" class="heading">create_db.py</text>
+  <rect x="150" y="760" width="290" height="100" rx="8" fill="#fff4e3" class="box"/>
+  <text x="170" y="789" class="stereo">«module»</text>
+  <text x="170" y="835" class="heading">settings.py</text>
+  <path d="M 410 255 L 990 255" class="link"/>
+  <text x="665" y="238" class="label">HTTP</text>
+  <path d="M 410 295 L 620 295 L 620 470 L 990 470" class="link"/>
+  <text x="735" y="450" class="label">imports</text>
+  <path d="M 1165 311 L 1165 420" class="link"/>
+  <text x="1180" y="370" class="label">imports</text>
+  <path d="M 180 315 L 180 760" class="link"/>
+  <text x="82" y="555" class="label">imports</text>
+  <path d="M 990 495 L 850 495 L 850 820 L 440 820" class="link"/>
+  <text x="865" y="570" class="label">imports</text>
+  <path d="M 990 675 L 770 675 L 770 880 L 300 880 L 300 860" class="link"/>
+  <text x="790" y="720" class="label">imports</text>
+  <path d="M 979 249 L 990 255 L 979 261 M 979 464 L 990 470 L 979 476 M 1159 409 L 1165 420 L 1171 409 M 174 749 L 180 760 L 186 749 M 451 814 L 440 820 L 451 826 M 294 871 L 300 860 L 306 871" fill="none" stroke="#566a82" stroke-width="2.5"/>
+  <text x="50" y="980" class="label">Dashed arrows show dependencies. HTTP identifies a runtime API call.</text>
+</svg>

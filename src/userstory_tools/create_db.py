@@ -1,14 +1,14 @@
-import sqlite3
-from pathlib import Path
+import psycopg
 
-# 1. Read the SQL instructions.
-sql = Path("sql/customer.sql").read_text()
+from settings import DATABASE_URL, SQL_DIR
 
-# 2. Open the database, creating the file if it doesn't exist.
-connection = sqlite3.connect("osplus_local.db")
 
-# 3. Run the SQL instructions to create the table.
-connection.executescript(sql)
+def create_customer_table() -> None:
+    sql = (SQL_DIR / "customer.sql").read_bytes()
 
-# 4. Close the database connection.
-connection.close()
+    with psycopg.connect(DATABASE_URL) as connection:
+        connection.execute(sql)
+
+
+if __name__ == "__main__":
+    create_customer_table()

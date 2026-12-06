@@ -13,7 +13,6 @@ CUSTOMER_API_URL = os.environ.get(
     "http://127.0.0.1:8000",
 )
 
-DATABASE_PATH = PROJECT_ROOT / "osplus_local.db"
 SQL_DIR = PROJECT_ROOT / "sql"
 
 CODEX_CONFIG_PATH = Path.home() / ".codex" / "config.toml"

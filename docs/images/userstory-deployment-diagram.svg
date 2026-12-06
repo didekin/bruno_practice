@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050">
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #243650; }
+      .title { font-size: 32px; font-weight: bold; }
+      .heading { font-size: 24px; font-weight: bold; }
+      .label { font-size: 20px; fill: #435873; }
+      .stereo { font-size: 17px; fill: #536984; }
+      .box { stroke: #8295b0; stroke-width: 2; }
+      .link { fill: none; stroke: #566a82; stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="1600" height="1050" fill="white"/>
+  <text x="40" y="48" class="title">Customer prototype: deployment view</text>
+  <rect x="40" y="90" width="1520" height="860" rx="13" fill="#f7f9fb" class="box"/>
+  <text x="70" y="133" class="heading">«device» Local computer</text>
+  <rect x="90" y="230" width="350" height="170" rx="10" fill="#ebf2fc" class="box"/>
+  <text x="110" y="258" class="stereo">«process»</text>
+  <text x="110" y="290" class="heading">Codex</text>
+  <text x="110" y="324" class="label">MCP client</text>
+  <rect x="630" y="230" width="430" height="170" rx="10" fill="#ebf2fc" class="box"/>
+  <text x="650" y="258" class="stereo">«process»</text>
+  <text x="650" y="290" class="heading">MCP server</text>
+  <text x="650" y="324" class="label">userstory_server.py</text>
+  <text x="650" y="352" class="label">customer_db.py — direct tools</text>
+  <rect x="630" y="580" width="430" height="170" rx="10" fill="#eaf6ef" class="box"/>
+  <text x="650" y="608" class="stereo">«process»</text>
+  <text x="650" y="640" class="heading">Uvicorn + FastAPI</text>
+  <text x="650" y="674" class="label">customer_api.py</text>
+  <text x="650" y="702" class="label">customer_db.py</text>
+  <rect x="1190" y="475" width="300" height="195" rx="10" fill="#fff4e3" class="box"/>
+  <text x="1210" y="505" class="stereo">«process»</text>
+  <text x="1210" y="538" class="heading">PostgreSQL server</text>
+  <text x="1210" y="575" class="label">Database:</text>
+  <text x="1210" y="603" class="label">osplus_simulation</text>
+  <path d="M 440 315 L 630 315" class="link"/>
+  <text x="510" y="295" class="label">stdio</text>
+  <path d="M 845 400 L 845 580" class="link"/>
+  <text x="695" y="480" class="label">HTTP</text>
+  <text x="665" y="508" class="label">localhost:8000</text>
+  <path d="M 1060 295 L 1130 295 L 1130 520 L 1190 520" class="link"/>
+  <text x="1090" y="274" class="label">PostgreSQL</text>
+  <path d="M 1060 665 L 1130 665 L 1130 625 L 1190 625" class="link"/>
+  <text x="1080" y="704" class="label">PostgreSQL</text>
+  <path d="M 451 309 L 440 315 L 451 321 M 619 309 L 630 315 L 619 321 M 839 411 L 845 400 L 851 411 M 839 569 L 845 580 L 851 569 M 1071 289 L 1060 295 L 1071 301 M 1179 514 L 1190 520 L 1179 526 M 1071 659 L 1060 665 L 1071 671 M 1179 619 L 1190 625 L 1179 631" fill="none" stroke="#566a82" stroke-width="2.5"/>
+  <text x="90" y="900" class="label">Both Python processes access the same PostgreSQL database.</text>
+</svg>
