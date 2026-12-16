@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850">
+  <defs>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #243650; }
+      .title { font-size: 32px; font-weight: bold; }
+      .heading { font-size: 24px; font-weight: bold; }
+      .label { font-size: 20px; fill: #435873; }
+      .stereo { font-size: 17px; fill: #536984; }
+      .box { stroke: #8295b0; stroke-width: 2; }
+      .link { fill: none; stroke: #566a82; stroke-width: 2.5; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#566a82" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="850" fill="white"/>
+  <text x="40" y="48" class="title">Target prototype: deployment view</text>
+
+  <rect x="40" y="90" width="850" height="700" rx="13" fill="#f7f9fb" class="box"/>
+  <text x="70" y="130" class="heading">«device» Local computer</text>
+  <rect x="90" y="170" width="340" height="140" rx="10" fill="#ebf2fc" class="box"/>
+  <text x="110" y="198" class="stereo">«process»</text>
+  <text x="110" y="230" class="heading">Codex</text>
+  <text x="110" y="262" class="label">MCP client and skills</text>
+
+  <rect x="90" y="430" width="340" height="200" rx="10" fill="#ebf2fc" class="box"/>
+  <text x="110" y="458" class="stereo">«process»</text>
+  <text x="110" y="490" class="heading">Python MCP server</text>
+  <text x="110" y="525" class="label">API specification connector</text>
+  <text x="110" y="555" class="label">OS+ API connector</text>
+  <text x="110" y="585" class="label">OS+ database connector</text>
+
+  <rect x="520" y="465" width="310" height="135" rx="10" fill="#fff4e3" class="box"/>
+  <text x="540" y="495" class="stereo">«database»</text>
+  <text x="540" y="528" class="heading">PostgreSQL</text>
+  <text x="540" y="560" class="label">OS+ API specifications</text>
+
+  <rect x="940" y="90" width="620" height="700" rx="13" fill="#f7f9fb" class="box"/>
+  <text x="970" y="130" class="heading">OS+ test environment or simulation</text>
+  <rect x="1030" y="230" width="420" height="125" rx="10" fill="#eaf6ef" class="box"/>
+  <text x="1050" y="260" class="stereo">«service»</text>
+  <text x="1050" y="295" class="heading">Subset of OS+ API endpoints</text>
+  <rect x="1030" y="520" width="420" height="125" rx="10" fill="#fff4e3" class="box"/>
+  <text x="1050" y="550" class="stereo">«database»</text>
+  <text x="1050" y="583" class="heading">OS+ database</text>
+  <text x="1050" y="615" class="label">Real test database or simulation</text>
+
+  <path d="M 260 310 L 260 430" class="link" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="275" y="375" class="label">MCP / stdio</text>
+  <path d="M 430 540 L 520 540" class="link" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="445" y="520" class="label">SQL</text>
+  <path d="M 430 470 L 470 470 L 470 360 L 990 360 L 990 292 L 1030 292" class="link" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="650" y="347" class="label">API requests</text>
+  <path d="M 260 630 L 260 700 L 990 700 L 990 582 L 1030 582" class="link" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="600" y="687" class="label">Database connection</text>
+</svg>
