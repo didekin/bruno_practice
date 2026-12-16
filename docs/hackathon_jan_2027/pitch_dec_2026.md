@@ -1,12 +1,16 @@
+#### Everything here: https://gitlab.dev.codefactory.sh/pedro.nevadoraja/userstory_tests/-/blob/main/docs/hackathon_jan_2027/pitch_dec_2026.md?ref_type=heads
+#### Sign-up: https://confluence.dkb.ag/plugins/easyevents/event-hub.action#/eventhub/d7316b94-0a47-43bc-9f75-ea7d32edf96b/1##
+#### *Developers and analysts are most welcome*
+
 # The business goal
 
-To automate the validation of certain preconditions of user stories. Specifically, those related to the current working of the OS+ endpoints underlying the new features to be developed by the user story.
+To automate the validation of certain preconditions of user stories. Specifically, those related to the current behavior of the OS+ endpoints underlying the new features to be developed in the user story.
 
 # The technical goal
 
-To build a Python prototype based on a MCP server architecture with the following components:
+To build a Python prototype based on an MCP server architecture with the following components:
 
-- A connector to a Postgresql database with OS+ API specifications. 
+- A connector to a PostgreSQL database with OS+ API specifications. 
 - A connector to a subset of OS+ API endpoints. 
 - A connector to a real (test env) or simulated OS+ database, with the minimal configuration required by the subset of endpoints. 
 - A set of skills for the automation of a predefined sequence of tasks.
@@ -20,15 +24,17 @@ To build a Python prototype based on a MCP server architecture with the followin
 The scope of the prototype would comprise the following sequence of tasks/steps:
 
   1.  From a set of requirements or a high-level user story  →  OS+ requirements.
-  2.  OS+ requirements  →  DABA Jira tickets *(alternatives paths to be discussed)*
-  3.  DABA tickets  →  Set of OS+ API endpoints  *(alternatives paths to be discussed)*
+  2.  OS+ requirements  →  DABA Jira tickets *(alternative paths to be discussed)*
+  3.  DABA tickets  →  Set of OS+ API endpoints  *(alternative paths to be discussed)*
   4.  OS+ endpoint candidates  →  uniquely selected OS+ endpoints. 
-  5.  OS+ selected endpoints  →  download (?) endpoint specification  →  update (?) in specification database.
+  5.  OS+ selected endpoints  →  download (?) endpoint specification  →  update (?) the specification in the database.
   6.  Generation of tests based on the endpoint specification;
       - Data for the test → through OS+ database connector / OS+ API connector.
       - Execution
       - Deletion of test data
   7. Test results →  user story.
+
+<div style="width: 80%;">
 
 ```mermaid
 %%{init: {"sequence": {"useMaxWidth": true, "actorMargin": 20}}}%%
@@ -80,14 +86,17 @@ sequenceDiagram
     Skills-->>User: New version of the user story
 ```
 
+</div>
+
 # Hackathon: point of departure
 
 What is already done:
 - Skills for the sequence:  high-level user story  →  uniquely selected OS+ endpoints.
 - A working prototype with the following components:
-  - A connector to a local Postgresql local database with one table.
+  - A connector to a local PostgreSQL local database with one table.
   - A connector to a locally deployed API, with one endpoint.
   - A suite of automated tests for the different components.
+- A local database for the OS+ specifications (no connector yet).
 
 **Modules diagram**
 
@@ -99,14 +108,36 @@ What is already done:
 
 # Hackathon scope: a proposal.
 
-- Authentication/authorization issues;
+### Authentication/authorization issues;
   -  For the OS+ endpoints: credentials, via BAPI?, producing directly the JWT?
   -  For the OS+ test database: credentials.
+  -  Do we need a connector for authentication/authorization?
   
   *To begin with, we limit the specifications database to a local installation*
 
-- Connection issues
-  - Substitution of OS+ addresses for local addresses currently used.
+### Connection issues
+  - Substitution of the OS+ (test) addresses for the local addresses currently used.
+
+### Connector tools design and development
+  - How to avoid the trap of the excessive granularity, just replicating the endpoint behavior?
+  - Do we integrate with BAPI?
+  - Development of new connectors and modification of the existing ones.
+  - Automated tests for the connectors.
+
+### Heuristics for the specification → story assignment
+  - How to integrate the specification database in the process of assigning an OS+ specification to a user story?
+  - What information do we need for the new heuristics?
+  - How to update specifications in the database? Event-driven/periodic?
+
+### Tests of the endpoints
+  - Code generation.
+  - Management of the data: directly through the database or through the OS+ API?
+  - Results: what for, how to?
+    - Improvement of the user stories.
+    - Modification of the *internal* version of the specification.
+    - ...
+
+
 
 
 

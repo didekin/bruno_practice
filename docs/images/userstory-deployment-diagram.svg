@@ -18,6 +18,10 @@
   <text x="110" y="258" class="stereo">«process»</text>
   <text x="110" y="290" class="heading">Codex</text>
   <text x="110" y="324" class="label">MCP client</text>
+  <rect x="90" y="580" width="350" height="170" rx="10" fill="#fff4e3" class="box"/>
+  <text x="110" y="608" class="stereo">«database»</text>
+  <text x="110" y="640" class="heading">OS+ specifications</text>
+  <text x="110" y="674" class="label">No connector yet</text>
   <rect x="630" y="230" width="430" height="170" rx="10" fill="#ebf2fc" class="box"/>
   <text x="650" y="258" class="stereo">«process»</text>
   <text x="650" y="290" class="heading">MCP server</text>
@@ -43,5 +47,5 @@
   <path d="M 1060 665 L 1130 665 L 1130 625 L 1190 625" class="link"/>
   <text x="1080" y="704" class="label">PostgreSQL</text>
   <path d="M 451 309 L 440 315 L 451 321 M 619 309 L 630 315 L 619 321 M 839 411 L 845 400 L 851 411 M 839 569 L 845 580 L 851 569 M 1071 289 L 1060 295 L 1071 301 M 1179 514 L 1190 520 L 1179 526 M 1071 659 L 1060 665 L 1071 671 M 1179 619 L 1190 625 L 1179 631" fill="none" stroke="#566a82" stroke-width="2.5"/>
-  <text x="90" y="900" class="label">Both Python processes access the same PostgreSQL database.</text>
+  <text x="90" y="900" class="label">Both Python processes access the osplus_simulation database.</text>
 </svg>
